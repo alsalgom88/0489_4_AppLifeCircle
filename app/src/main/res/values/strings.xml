@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">lifeCircleExplorer</string>
+    <!-- TITLES -->
+    <string name="title_cicle">Cicle de Vida PRO</string>
+
+    <!-- STATE MESSAGES -->
+    <string name="state_default">Estat actual...</string>
+    <string name="log_empty"> </string>
+
+    <!-- BUTTONS -->
+    <string name="exit_button">Sortir de l\'aplicació</string>
+
+    <!-- TOAST & LOG MESSAGES -->
+    <string name="msg_on_create">onCreate() — Activitat creada</string>
+    <string name="msg_on_start">onStart() — Visible</string>
+    <string name="msg_on_resume">onResume() — Interactiva</string>
+    <string name="msg_resume_times">Interaccions: %1$d vegades</string>
+    <string name="msg_on_pause">onPause() — Pausa imminent</string>
+    <string name="msg_on_stop">onStop() — Amagada</string>
+    <string name="msg_on_restart">onRestart() — Tornant</string>
+    <string name="msg_on_destroy">onDestroy() — Es destrueix</string>
+</resources>

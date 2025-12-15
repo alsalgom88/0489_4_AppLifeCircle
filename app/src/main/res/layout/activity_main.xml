@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout principal de l’app “Cicle de Vida PRO”.
+
+    Utilitza ConstraintLayout perquè permet col·locar elements
+    de forma flexible, alineats i centrats sense necessitat
+    de nested layouts (millor rendiment).
+
+    Aquest disseny conté:
+    - Un títol superior
+    - Un text per mostrar l’estat actual del cicle de vida
+    - Un historial dins d’un ScrollView
+    - Un botó inferior per sortir de l’app
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/margin_large">
+
+    <!--
+        📌 TÍTOL PRINCIPAL
+
+        Mostra el nom de l’activitat: “Cicle de Vida PRO”.
+        S’estableix via strings.xml per evitar cadenes literals.
+
+        wrap_content → el text ocupa només l’espai necessari.
+        El centrem utilitzant constraints esquerra/dreta = parent.
+    -->
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/title_cicle"
+        android:textSize="@dimen/title_text_size"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!--
+        📌 ESTAT ACTUAL DEL CICLE DE VIDA
+
+        Aquest TextView s’actualitza des del codi.
+        Mostra missatges com:
+        - onStart(): Visible
+        - onResume(): Interactiva
+        - onPause(): Pausa imminent
+
+        Es col·loca just a sota del títol amb un marge superior.
+    -->
+    <TextView
+        android:id="@+id/txtState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/state_default"
+        android:textSize="@dimen/state_text_size"
+        android:textStyle="bold"
+        android:layout_marginTop="@dimen/space_after_title"
+        android:textColor="@android:color/holo_blue_dark"
+        app:layout_constraintTop_toBottomOf="@id/txtTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!--
+        📌 HISTORIAL D’ESDEVENIMENTS
+
+        El ScrollView permet que el llistat d'estats sigui
+        scrollable quan hi ha molts elements.
+        Té al seu interior un TextView (txtLog) on afegirem línies
+        amb cada transició de cicle de vida.
+
+        NOTA IMPORTANT:
+        Perquè ScrollView funcioni, el fill DIRECTE ha de ser
+        un sol element (en aquest cas un TextView).
+    -->
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_after_state"
+        app:layout_constraintTop_toBottomOf="@id/txtState"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnExit">
+
+        <!--
+            📌 TEXT DE L'HISTORIAL DEL CICLE DE VIDA
+
+            Aquest TextView rep text via append() des del codi.
+            Comença buit (`log_empty` és "").
+            match_parent en amplada perquè ocupi tot l’ample del Scroll.
+        -->
+        <TextView
+            android:id="@+id/txtLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/log_empty"
+            android:textSize="@dimen/log_text_size"
+            android:textColor="@android:color/darker_gray"/>
+    </ScrollView>
+
+    <!--
+        📌 BOTÓ PER SORTIR DE L’APP
+
+        Quan l’usuari el prem, s'executa finishAffinity()
+        des del codi Kotlin → tanca completament l’aplicació.
+
+        match_parent → queda centrat i ample al màxim.
+        Col·locat a la part inferior de la pantalla.
+    -->
+    <Button
+        android:id="@+id/btnExit"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/exit_button_height"
+        android:text="@string/exit_button"
+        android:layout_marginTop="@dimen/margin_large"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
